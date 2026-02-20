@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register - BrandingAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a class="logo dark" href="index.html">BrandingAI</a>
+        </div>
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Set up your brand workspace in minutes.</p>
+        <form class="auth-form" id="registerForm">
+          <label>Email</label>
+          <input type="email" id="registerEmail" placeholder="name@email.com" required />
+          <label>Password</label>
+          <input type="password" id="registerPassword" placeholder="Create a password" required />
+          <label>Confirm Password</label>
+          <input
+            type="password"
+            id="registerConfirm"
+            placeholder="Re-enter password"
+            required
+          />
+          <button class="primary-btn" type="submit">Create Account</button>
+          <p class="auth-message" id="registerMessage"></p>
+        </form>
+        <p class="auth-footer">
+          Already have an account? <a href="login.html">Login</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

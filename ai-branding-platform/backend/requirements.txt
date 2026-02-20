@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+passlib[bcrypt]
+bcrypt==3.2.2
+python-jose[cryptography]
+alembic
+requests
+huggingface_hub
+pillow
+pydantic[email]

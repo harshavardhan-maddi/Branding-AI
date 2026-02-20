@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Name Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-auth="true">
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">BrandingAI</div>
+        <nav>
+          <a class="sidebar-link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar-link active" href="brand.html">Brand Name Generator</a>
+          <a class="sidebar-link" href="logo.html">Logo Generator</a>
+          <a class="sidebar-link" href="content.html">Content Generator</a>
+          <a class="sidebar-link" href="sentiment.html">Sentiment Analyzer</a>
+          <a class="sidebar-link" href="profile.html">Profile</a>
+          <button class="sidebar-link" id="logoutBtn" type="button">Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <p class="eyebrow">Branding Tools</p>
+            <h1>Brand Name Generator</h1>
+          </div>
+          <a class="primary-btn" href="dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <div class="single-card">
+          <section class="card">
+            <h3>Generate your brand name</h3>
+            <div class="form-group">
+              <label>Business Type</label>
+              <input type="text" id="businessType" placeholder="e.g. Coffee shop" />
+            </div>
+            <div class="form-group">
+              <label>Target Audience</label>
+              <input type="text" id="targetAudience" placeholder="e.g. Remote workers" />
+            </div>
+            <button class="primary-btn" id="brandBtn">Generate Brand Name</button>
+            <div class="result" id="brandResult">
+              <p>Results will appear here.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

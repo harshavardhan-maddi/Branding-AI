@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Branding Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <nav class="nav">
+          <div class="nav-brand">
+            <div class="logo">BrandingAI</div>
+            <div class="home-greeting" id="homeGreeting" data-auth="logged-in"></div>
+          </div>
+          <div class="nav-links">
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#workflow">Workflow</a>
+            <a class="nav-link" href="#gallery">Gallery</a>
+            <a class="nav-link" href="dashboard.html" data-protected="true" data-auth="logged-in"
+              >Dashboard</a
+            >
+            <a class="nav-link" href="login.html" data-auth="logged-out">Login</a>
+            <a class="nav-btn" href="register.html" data-auth="logged-out">Register</a>
+          </div>
+        </nav>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow">AI-Powered Branding Platform</p>
+            <h1>AI Branding Assistant</h1>
+            <p class="subtitle">Create brand names, logos, and content using real AI.</p>
+            <div class="cta-row">
+              <a class="primary-btn" href="dashboard.html" data-protected="true">Start Branding</a>
+              <a class="secondary-btn" href="#gallery">View Gallery</a>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <h3>1.2K+</h3>
+                <p>Brands Built</p>
+              </div>
+              <div>
+                <h3>92%</h3>
+                <p>Faster Launch</p>
+              </div>
+              <div>
+                <h3>4.9/5</h3>
+                <p>Customer Score</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visuals">
+            <div class="hero-card">
+              <h2>Brand Starter Kit</h2>
+              <ul>
+                <li>Smart brand names</li>
+                <li>Instant logo concepts</li>
+                <li>Copy for web &amp; social</li>
+                <li>Sentiment insights</li>
+              </ul>
+              <div class="hero-badge">AI Ready</div>
+            </div>
+            <div class="hero-image-grid">
+              <img src="assets/upper2.png" alt="Abstract branding render" />
+              <img src="assets/upper6.png" alt="Gradient brand scene" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="landing-features section" id="features">
+        <div class="section-title">
+          <h2>Everything you need to launch fast</h2>
+          <p>Explore the core AI modules built for modern founders.</p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Brand Name Generator</h3>
+            <p>Create short, punchy names tailored to your audience and industry.</p>
+          </div>
+          <div class="card">
+            <h3>Logo Concepts</h3>
+            <p>Generate a logo prompt and preview directions for your brand.</p>
+          </div>
+          <div class="card">
+            <h3>Content Engine</h3>
+            <p>Generate on-brand messaging for websites, ads, and social feeds.</p>
+          </div>
+          <div class="card">
+            <h3>Sentiment Analyzer</h3>
+            <p>Understand what customers feel before you launch your brand.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="split">
+          <div class="copy">
+            <p class="eyebrow dark">About the Platform</p>
+            <h2>Built for fast brand experiments</h2>
+            <p>
+              BrandingAI is a full-stack AI platform that creates names, visuals, and messaging in
+              minutes so founders can validate positioning with real outputs.
+            </p>
+            <div class="tag-list">
+              <span class="tag">AI Naming</span>
+              <span class="tag">Logo Exploration</span>
+              <span class="tag">Copywriting</span>
+              <span class="tag">Sentiment Signals</span>
+            </div>
+            <div class="info-row">
+              <div class="info-pill">15+ Prompt Variants</div>
+              <div class="info-pill">4 Core Modules</div>
+              <div class="info-pill">Realtime Generation</div>
+            </div>
+          </div>
+          <div class="image-stack">
+            <img class="stack-large" src="assets/upperlogo1.png" alt="Abstract brand board" />
+            <img src="assets/upper3.png" alt="Unrealistic gradient scene" />
+            <img src="assets/upper4.png" alt="Futuristic branding texture" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow-section alt" id="workflow">
+        <div class="section-title center">
+          <h2>How the assistant works</h2>
+          <p>One short workflow that outputs a full starter brand kit.</p>
+        </div>
+        <div class="workflow-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Describe the business</h3>
+            <p>Share the industry, audience, and vibe so the AI can align the tone.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Generate the identity</h3>
+            <p>Receive brand names, visual cues, and logo directions instantly.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Create content</h3>
+            <p>Draft website copy, social captions, and ad messaging in one place.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>Validate sentiment</h3>
+            <p>Run sample feedback through a sentiment pass to gauge reactions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery">
+        <div class="section-title">
+          <h2>AI moodboard gallery</h2>
+          <p>Concept-first visuals to inspire new brand directions.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="assets/generative.png" alt="Concept visual one" />
+            <p>Master Minds(Insitution).</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/ideas.jpg" alt="Concept visual two" />
+            <p>FutureFlow(Educational).</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/sentement.jpeg" alt="Concept visual three" />
+            <p>Senito Reviews.</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/logo.jpg" alt="Concept visual four" />
+            <p>Aspire Wellness.</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/photo.jpeg" alt="Concept visual five" />
+            <p>Photon Lens(Photo Studio).</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/pet.jpg" alt="Concept visual six" />
+            <p>Pet Planet.</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/just.jpg" alt="Concept visual six" />
+            <p>Spartan Golf Club.</p>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/horse.png" alt="Concept visual six" />
+            <p>Aquila Mark.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section showcase-section alt" id="showcase">
+        <div class="section-title">
+          <h2>Visual direction snapshots</h2>
+          <p>Three concept boards generated for early exploration.</p>
+        </div>
+        <div class="image-strip">
+          <img src="assets/last1.png" alt="Concept snapshot one" />
+          <img src="assets/last2.jpeg" alt="Concept snapshot two" />
+          <img src="assets/last3.jpeg" alt="Concept snapshot three" />
+        </div>
+      </section>
+
+      <section class="section info-section" id="info">
+        <div class="split">
+          <div class="copy">
+            <p class="eyebrow dark">Platform Info</p>
+            <h2>Everything included in the platform</h2>
+            <p>
+              This SaaS experience connects real AI models to a secure backend, making it easy to
+              generate names, visuals, messaging, and sentiment analysis from one dashboard.
+            </p>
+            <div class="info-grid">
+              <div class="info-card">
+                <h4>Smart prompts</h4>
+                <p>Prompt templates keep outputs consistent and on-brand.</p>
+              </div>
+              <div class="info-card">
+                <h4>Brand voice presets</h4>
+                <p>Quick tone options for sleek, playful, premium, or bold messaging.</p>
+              </div>
+              <div class="info-card">
+                <h4>Secure accounts</h4>
+                <p>JWT authentication protects every generation request.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h4>Is this using real AI?</h4>
+              <p>Yes. Requests are sent to Gemini and Hugging Face models in real time.</p>
+            </div>
+            <div class="faq-item">
+              <h4>Is my data stored?</h4>
+              <p>Your requests and outputs are saved to PostgreSQL for future reference.</p>
+            </div>
+            <div class="faq-item">
+              <h4>Who is this for?</h4>
+              <p>Startups, agencies, and teams that need fast brand exploration.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section testimonial-section alt" id="testimonials">
+        <div class="section-title center">
+          <h2>Founders love the speed</h2>
+          <p>Short feedback snippets to make the experience feel real.</p>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial">
+            <div class="avatar"></div>
+            <p>
+              "We named our new product in one afternoon. The visuals helped us align the team fast."
+            </p>
+            <strong>Jordan K. - Product Lead</strong>
+          </div>
+          <div class="testimonial">
+            <div class="avatar"></div>
+            <p>
+              "The content generator saved us hours. We walked into launch week already aligned."
+            </p>
+            <strong>Rina S. - Founder</strong>
+          </div>
+          <div class="testimonial">
+            <div class="avatar"></div>
+            <p>
+              "It feels like a real platform. The dashboard gives us structure for every pitch."
+            </p>
+            <strong>Marco L. - Creative Director</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section" id="cta">
+        <div class="cta-card">
+          <div>
+            <h2>Ready to build your brand story?</h2>
+            <p>
+              Jump into the dashboard and explore the AI tools that power the platform. Every output
+              is generated live and saved to your workspace.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="primary-btn" href="dashboard.html" data-protected="true">Start Branding</a>
+            <a class="secondary-btn" href="#about">Learn More</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>AI Branding Assistant - 2026</p>
+      </footer>
+    </div>
+    <script src="auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-auth="true">
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">BrandingAI</div>
+        <nav>
+          <a class="sidebar-link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="brand.html">Brand Name Generator</a>
+          <a class="sidebar-link" href="logo.html">Logo Generator</a>
+          <a class="sidebar-link active" href="content.html">Content Generator</a>
+          <a class="sidebar-link" href="sentiment.html">Sentiment Analyzer</a>
+          <a class="sidebar-link" href="profile.html">Profile</a>
+          <button class="sidebar-link" id="logoutBtn" type="button">Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <p class="eyebrow">Branding Tools</p>
+            <h1>Content Generator</h1>
+          </div>
+          <a class="primary-btn" href="dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <div class="single-card">
+          <section class="card">
+            <h3>Generate marketing copy</h3>
+            <div class="form-group">
+              <label>Brand Name</label>
+              <input type="text" id="contentBrand" placeholder="e.g. BlueOrbit" />
+            </div>
+            <div class="form-group">
+              <label>Content Type</label>
+              <select id="contentType">
+                <option>Website</option>
+                <option>Social Media</option>
+                <option>Ads</option>
+              </select>
+            </div>
+            <button class="primary-btn" id="contentBtn">Generate Content</button>
+            <div class="result" id="contentResult">
+              <p>Generated content will appear here.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

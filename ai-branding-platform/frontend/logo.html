@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logo Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-auth="true">
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">BrandingAI</div>
+        <nav>
+          <a class="sidebar-link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="brand.html">Brand Name Generator</a>
+          <a class="sidebar-link active" href="logo.html">Logo Generator</a>
+          <a class="sidebar-link" href="content.html">Content Generator</a>
+          <a class="sidebar-link" href="sentiment.html">Sentiment Analyzer</a>
+          <a class="sidebar-link" href="profile.html">Profile</a>
+          <button class="sidebar-link" id="logoutBtn" type="button">Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <p class="eyebrow">Branding Tools</p>
+            <h1>Logo Generator</h1>
+          </div>
+          <a class="primary-btn" href="dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <div class="single-card">
+          <section class="card">
+            <h3>Create a logo concept</h3>
+            <div class="form-group">
+              <label>Brand Name</label>
+              <input type="text" id="logoBrand" placeholder="e.g. NovaCraft" />
+            </div>
+            <div class="form-group">
+              <label>Industry</label>
+              <select id="logoIndustry">
+                <option>Technology</option>
+                <option>Food & Beverage</option>
+                <option>Health & Wellness</option>
+                <option>Fashion</option>
+                <option>Education</option>
+              </select>
+            </div>
+            <button class="primary-btn" id="logoBtn">Generate Logo</button>
+            <div class="logo-placeholder">
+              <img id="logoPreview" src="assets/logo.jpg" alt="Logo preview" />
+              <div class="logo-meta">
+                <strong id="logoPreviewLabel">Logo Preview</strong>
+                <span id="logoPreviewDetail">Concept details will appear here.</span>
+              </div>
+              <div class="palette-row" id="logoPalette">
+                <span class="palette-swatch" style="background: #6d28d9"></span>
+                <span class="palette-swatch" style="background: #2563eb"></span>
+                <span class="palette-swatch" style="background: #14b8a6"></span>
+              </div>
+              <a
+                id="downloadLogoBtn"
+                class="primary-btn"
+                href="#"
+                download="logo.png"
+                style="display: none; margin-top: 12px;"
+              >
+                Download Logo
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

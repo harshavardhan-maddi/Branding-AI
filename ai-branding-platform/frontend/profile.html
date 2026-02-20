@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile - BrandingAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-requires-auth="true">
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">BrandingAI</div>
+        <nav>
+          <a class="sidebar-link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="brand.html">Brand Name Generator</a>
+          <a class="sidebar-link" href="logo.html">Logo Generator</a>
+          <a class="sidebar-link" href="content.html">Content Generator</a>
+          <a class="sidebar-link" href="sentiment.html">Sentiment Analyzer</a>
+          <a class="sidebar-link active" href="profile.html">Profile</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h1>Profile</h1>
+          </div>
+          <a class="primary-btn" href="dashboard.html">Back to Dashboard</a>
+        </header>
+
+        <div class="single-card">
+          <section class="card profile-form-card">
+            <div id="profileView">
+              <div class="profile-upload">
+                <div class="profile-avatar large">
+                  <img id="profileAvatarDisplay" src="assets/abstract-1.svg" alt="User avatar" />
+                </div>
+                <div class="profile-upload-info">
+                  <p class="eyebrow dark">Profile Details</p>
+                  <h2 id="profileDisplayName">Your Name</h2>
+                  <p id="profileDisplayLocation">Location</p>
+                  <p id="profileDisplayEmail">Email</p>
+                  <p id="profileDisplayPhone">Phone</p>
+                </div>
+              </div>
+              <div style="margin-top: 16px;">
+                <button class="primary-btn" id="editProfileBtn" type="button">Edit Profile</button>
+              </div>
+            </div>
+
+            <div id="profileEdit" style="display: none;">
+              <div class="profile-upload">
+                <div class="profile-avatar large">
+                  <img id="profileAvatarPreview" src="assets/abstract-1.svg" alt="User avatar" />
+                </div>
+                <div class="profile-upload-info">
+                  <label class="file-label" for="profileAvatarInput">Upload photo</label>
+                  <input type="file" id="profileAvatarInput" accept="image/*" />
+                  <p class="hint">PNG or JPG. Stored locally for this prototype.</p>
+                </div>
+              </div>
+
+              <form class="profile-form" id="profileForm">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="profileNameInput" required />
+                </div>
+                <div class="form-group">
+                  <label>Location</label>
+                  <input type="text" id="profileLocationInput" required />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="profileEmailInput" required />
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="tel" id="profilePhoneInput" required />
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                  <button class="primary-btn" type="submit">Save Changes</button>
+                  <button class="secondary-btn" id="cancelEditBtn" type="button">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <p class="auth-message" id="profileMessage"></p>
+
+            <div class="profile-footer" style="display: grid; gap: 10px;">
+              <button class="danger-btn" id="deleteProfileBtn" type="button">Delete Profile</button>
+              <button class="danger-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      const viewSection = document.getElementById("profileView");
+      const editSection = document.getElementById("profileEdit");
+      const editBtn = document.getElementById("editProfileBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
+
+      const showEdit = (show) => {
+        if (!viewSection || !editSection) return;
+        viewSection.style.display = show ? "none" : "block";
+        editSection.style.display = show ? "block" : "none";
+      };
+
+      if (editBtn) {
+        editBtn.addEventListener("click", () => showEdit(true));
+      }
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => showEdit(false));
+      }
+
+      const userRaw = localStorage.getItem("branding_user");
+      if (userRaw) {
+        try {
+          const user = JSON.parse(userRaw);
+          const avatar = user.avatar || "assets/abstract-1.svg";
+          const avatarDisplay = document.getElementById("profileAvatarDisplay");
+          if (avatarDisplay) avatarDisplay.src = avatar;
+          const nameEl = document.getElementById("profileDisplayName");
+          const locEl = document.getElementById("profileDisplayLocation");
+          const emailEl = document.getElementById("profileDisplayEmail");
+          const phoneEl = document.getElementById("profileDisplayPhone");
+          if (nameEl) nameEl.textContent = user.name || "Your Name";
+          if (locEl) locEl.textContent = user.location || "Location";
+          if (emailEl) emailEl.textContent = user.email || "Email";
+          if (phoneEl) phoneEl.textContent = user.phone || "Phone";
+        } catch (err) {
+          // ignore parse errors for prototype
+        }
+      }
+    </script>
+  </body>
+</html>
