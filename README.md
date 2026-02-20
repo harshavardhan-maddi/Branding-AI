@@ -1,27 +1,82 @@
-AI Branding Platform
-Production-ready FastAPI + PostgreSQL SaaS for AI-driven branding. Includes JWT auth, Gemini generation, and Hugging Face inference for sentiment + logo creation.
+# AI Branding Platform
 
-Backend Setup
-Create a virtual environment and install dependencies:
+Full‑stack AI branding SaaS built with FastAPI, PostgreSQL, JWT auth, Gemini for text, and Hugging Face for sentiment + logo generation.
+
+## Requirements
+- Python 3.10+
+- PostgreSQL 13+
+- Gemini API key
+- Hugging Face access token (Inference permission)
+
+## 1) Clone
+```bash
+git clone https://github.com/harshavardhan-maddi/Branding-AI.git
+cd Branding-AI
+```
+Windows(Powershell)
+```
 cd ai-branding-platform/backend
 python -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\activate
 pip install -r requirements.txt
-Configure environment variables:
-Copy backend/.env and update the values for DATABASE_URL, JWT_SECRET_KEY, GEMINI_API_KEY, and HF_API_KEY.
+```
+macOS/Linux
+```
+cd ai-branding-platform/backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+Create DB 
+```
+CREATE DATABASE ai_branding;
+```
+Create env
+```
+Create ai-branding-platform/backend/.env:
+```
+```
+DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@localhost:5432/ai_branding
+POSTGRES_PASSWORD=your_postgres_password
 
-Initialize the database:
-For quick local start, keep AUTO_CREATE_TABLES=true to auto-create tables on startup.
-For production, run Alembic migrations instead:
-alembic revision --autogenerate -m "init"
-alembic upgrade head
-Run the API:
-uvicorn main:app --reload
-Swagger UI is available at http://127.0.0.1:8000/docs.
+JWT_SECRET_KEY=change_this_to_a_long_random_secret
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
 
-Frontend Setup
-Open the HTML files in ai-branding-platform/frontend. The UI stores JWTs in localStorage and sends Authorization: Bearer <token> on every request.
+GEMINI_API_KEY=your_gemini_key
+GEMINI_MODEL=gemini-2.5-flash
 
-Notes
-Set ALLOWED_ORIGINS to your frontend origin(s) before deploying.
-Generated outputs are saved in PostgreSQL under generated_results.
+HF_API_KEY=your_huggingface_token
+HF_PROVIDER=hf-inference
+HF_SENTIMENT_MODEL=distilbert/distilbert-base-uncased-finetuned-sst-2-english
+HF_IMAGE_MODEL=black-forest-labs/FLUX.1-schnell
+HF_IMAGE_MODEL_FALLBACKS=black-forest-labs/FLUX.1-dev,stabilityai/stable-diffusion-xl-base-1.0
+
+ALLOWED_ORIGINS=*
+AUTO_CREATE_TABLES=true
+```
+Run API 
+```
+uvicorn main:app --port 8001 --reload
+```
+ Frontend
+Option A (open directly):
+Open index.html in browser
+
+Option B (static server):
+```
+cd ai-branding-platform/frontend
+python -m http.server 5500
+```
+ Usage
+Register → Login
+Use Brand / Logo / Content / Sentiment tools
+Results are stored in PostgreSQL (generated_results)
+
+
+Common Issues
+Failed to fetch → backend not running on http://127.0.0.1:8001 or CORS blocked.
+Gemini quota error → quota is tied to the Google project, not the key.
+HF 404 → model not supported by hf-inference.
+
+
