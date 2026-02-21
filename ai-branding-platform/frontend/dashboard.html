@@ -172,7 +172,6 @@
       <aside class="sidebar">
         <div class="logo">BrandingAI</div>
         <nav>
-          <a class="sidebar-link active" href="dashboard.html">Dashboard</a>
           <a class="sidebar-link" href="brand.html">Brand Name Generator</a>
           <a class="sidebar-link" href="logo.html">Logo Generator</a>
           <a class="sidebar-link" href="content.html">Content Generator</a>
@@ -194,14 +193,9 @@
         <section class="dashboard-hero">
           <div class="stats-row">
             <div class="stat-card">
-              <p class="stat-label">Monthly Services Completed</p>
-              <h3 id="monthTotal">--</h3>
-              <p class="stat-label">Across all modules</p>
-            </div>
-            <div class="stat-card">
-              <p class="stat-label">Yearly Services Completed</p>
-              <h3 id="yearTotal">--</h3>
-              <p class="stat-label">2026 to date</p>
+              <p class="stat-label">Total Services Completed</p>
+              <h3 id="totalServices">--</h3>
+              <p class="stat-label">All-time usage</p>
             </div>
             <div class="stat-card">
               <p class="stat-label">Most Used Service</p>
@@ -214,131 +208,32 @@
         <section class="analytics-grid">
           <div class="chart-card">
             <div class="chart-title">
-              <h3>Monthly</h3>
-              <span>Brand Name + Logo usage share</span>
-            </div>
-            <div class="donut-wrap">
-              <div class="donut" id="monthDonut" aria-hidden="true">
-                <div class="donut-center" id="monthDonutCenter">0%</div>
-              </div>
-              <div class="legend">
-                <div class="legend-item">
-                  <span class="legend-dot" style="background: #7c3aed"></span>
-                  Brand Names - <span id="monthBrandCount">0</span>
-                </div>
-                <div class="legend-item">
-                  <span class="legend-dot" style="background: #14b8a6"></span>
-                  Logo Concepts - <span id="monthLogoCount">0</span>
-                </div>
-                <div class="legend-item">                </div>
-              </div>
-            </div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-title">
-              <h3>Yearly</h3>
-              <span>Brand Name + Logo usage share</span>
-            </div>
-            <div class="donut-wrap">
-              <div class="donut" id="yearDonut" aria-hidden="true">
-                <div class="donut-center" id="yearDonutCenter">0%</div>
-              </div>
-              <div class="legend">
-                <div class="legend-item">
-                  <span class="legend-dot" style="background: #7c3aed"></span>
-                  Brand Names - <span id="yearBrandCount">0</span>
-                </div>
-                <div class="legend-item">
-                  <span class="legend-dot" style="background: #14b8a6"></span>
-                  Logo Concepts - <span id="yearLogoCount">0</span>
-                </div>
-                <div class="legend-item">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="chart-card">
-            <div class="chart-title">
-              <h3>Monthly</h3>
-              <span>Content + Sentiment usage</span>
-            </div>
-            <div class="bar-chart">
-              <div class="bar-row">
-                <div class="bar-label">
-                  <span>Content Generator</span>
-                  <span id="monthContentCount">0</span>
-                </div>
-                <div class="bar"><span id="monthContentBar" style="width: 0%"></span></div>
-              </div>
-              <div class="bar-row">
-                <div class="bar-label">
-                  <span>Sentiment Analyzer</span>
-                  <span id="monthSentimentCount">0</span>
-                </div>
-                <div class="bar"><span id="monthSentimentBar" style="width: 0%"></span></div>
-              </div>
-            </div>
-          </div>
-
-          
-
-          <div class="chart-card">
-            <div class="chart-title">
-              <h3>Yearly</h3>
-              <span>Content + Sentiment usage</span>
-            </div>
-            <div class="bar-chart">
-              <div class="bar-row">
-                <div class="bar-label">
-                  <span>Content Generator</span>
-                  <span id="yearContentCount">0</span>
-                </div>
-                <div class="bar"><span id="yearContentBar" style="width: 0%"></span></div>
-              </div>
-              <div class="bar-row">
-                <div class="bar-label">
-                  <span>Sentiment Analyzer</span>
-                  <span id="yearSentimentCount">0</span>
-                </div>
-                <div class="bar"><span id="yearSentimentBar" style="width: 0%"></span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="chart-card">
-            <div class="chart-title">
-              <h3>Service Summary</h3>
-              <span>Monthly vs Yearly counts</span>
+              <h3>Service Totals</h3>
+              <span>How many times each service was used</span>
             </div>
             <table class="service-table">
               <thead>
                 <tr>
                   <th>Service</th>
-                  <th>Monthly</th>
-                  <th>Yearly</th>
+                  <th>Total</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Brand Name Generator</td>
-                  <td id="tableBrandMonth">0</td>
-                  <td id="tableBrandYear">0</td>
+                  <td id="tableBrandTotal">0</td>
                 </tr>
                 <tr>
                   <td>Logo Generator</td>
-                  <td id="tableLogoMonth">0</td>
-                  <td id="tableLogoYear">0</td>
+                  <td id="tableLogoTotal">0</td>
                 </tr>
                 <tr>
                   <td>Content Generator</td>
-                  <td id="tableContentMonth">0</td>
-                  <td id="tableContentYear">0</td>
+                  <td id="tableContentTotal">0</td>
                 </tr>
                 <tr>
                   <td>Sentiment Analyzer</td>
-                  <td id="tableSentimentMonth">0</td>
-                  <td id="tableSentimentYear">0</td>
+                  <td id="tableSentimentTotal">0</td>
                 </tr>
               </tbody>
             </table>

@@ -20,6 +20,7 @@ if not SECRET_KEY:
     raise RuntimeError("JWT_SECRET_KEY is not set")
 
 security = HTTPBearer()
+optional_security = HTTPBearer(auto_error=False)
 
 
 def create_access_token(subject: str, user_id: int, expires_delta: timedelta | None = None) -> str:
@@ -59,4 +60,24 @@ def get_current_user(
             detail="User not found",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    return user
+
+
+def get_current_user_optional(
+    credentials: HTTPAuthorizationCredentials | None = Depends(optional_security),
+    db: Session = Depends(get_db),
+) -> User | None:
+    if credentials is None:
+        return None
+    token = credentials.credentials
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        user_id = payload.get("uid")
+        email = payload.get("sub")
+        if user_id is None or email is None:
+            return None
+    except JWTError:
+        return None
+
+    user = db.query(User).filter(User.id == user_id, User.email == email).first()
     return user

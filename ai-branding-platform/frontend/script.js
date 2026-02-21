@@ -187,6 +187,12 @@ if (brandBtn) {
         return;
       }
       names.forEach((name) => {
+        if (!name) {
+          return;
+        }
+        if (String(name).trim().toLowerCase() === "names") {
+          return;
+        }
         const pill = document.createElement("span");
         pill.className = "pill";
         pill.textContent = name;

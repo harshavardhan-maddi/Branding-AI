@@ -8,6 +8,7 @@ from auth.auth_routes import router as auth_router
 from database import engine
 from models import Base
 from routes.brand import router as brand_router
+from routes.chat import router as chat_router
 from routes.content import router as content_router
 from routes.logo import router as logo_router
 from routes.stats import router as stats_router
@@ -51,6 +52,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(brand_router)
+app.include_router(chat_router)
 app.include_router(content_router)
 app.include_router(logo_router)
 app.include_router(sentiment_router)

@@ -61,98 +61,82 @@ const setText = (id, value) => {
   }
 };
 
-const setWidth = (id, value) => {
-  const el = document.getElementById(id);
-  if (el) {
-    el.style.width = value;
-  }
+const toNumber = (value) => {
+  const num = Number(value);
+  return Number.isFinite(num) ? num : 0;
 };
 
-const updateDonut = (id, centerId, primary, secondary) => {
-  const donut = document.getElementById(id);
-  const center = document.getElementById(centerId);
-  if (!donut || !center) {
-    return;
+const coalesceCounts = (stats) => {
+  if (stats && typeof stats.by_type === "object" && stats.by_type !== null) {
+    return stats.by_type;
   }
-
-  const total = primary + secondary;
-  const percent = total ? Math.round((primary / total) * 100) : 0;
-  const primaryDeg = Math.round((percent / 100) * 360);
-  const secondaryDeg = total ? 360 - primaryDeg : 0;
-
-  donut.style.background = `conic-gradient(#7c3aed 0deg ${primaryDeg}deg, #14b8a6 ${primaryDeg}deg ${
-    primaryDeg + secondaryDeg
-  }deg, #e2e8f0 ${primaryDeg + secondaryDeg}deg 360deg)`;
-  center.textContent = `${percent}%`;
-};
-
-const updateBars = (contentCount, sentimentCount, contentBarId, sentimentBarId) => {
-  const total = contentCount + sentimentCount;
-  const contentPercent = total ? Math.round((contentCount / total) * 100) : 0;
-  const sentimentPercent = total ? 100 - contentPercent : 0;
-  setWidth(contentBarId, `${contentPercent}%`);
-  setWidth(sentimentBarId, `${sentimentPercent}%`);
+  if (stats && typeof stats.year_by_type === "object" && stats.year_by_type !== null) {
+    return stats.year_by_type;
+  }
+  if (stats && typeof stats.month_by_type === "object" && stats.month_by_type !== null) {
+    return stats.month_by_type;
+  }
+  return {};
 };
 
 const applyStats = (stats) => {
-  setText("monthTotal", stats.month_total);
-  setText("yearTotal", stats.year_total);
+  const byType = coalesceCounts(stats);
+  const total =
+    typeof stats.total === "number"
+      ? stats.total
+      : Object.values(byType).reduce((sum, value) => sum + toNumber(value), 0);
+  setText("totalServices", total);
 
-  if (stats.most_used_type) {
-    setText("mostUsedService", formatServiceName(stats.most_used_type));
-    const detail = `${stats.most_used_count} requests this year`;
+  const mostUsedType =
+    stats && stats.most_used_type
+      ? stats.most_used_type
+      : Object.keys(byType).reduce((best, key) => {
+          if (!best) {
+            return key;
+          }
+          return toNumber(byType[key]) > toNumber(byType[best]) ? key : best;
+        }, "");
+
+  if (mostUsedType) {
+    setText("mostUsedService", formatServiceName(mostUsedType));
+    const count =
+      typeof stats.most_used_count === "number"
+        ? stats.most_used_count
+        : toNumber(byType[mostUsedType]);
+    const detail = `${count} total requests`;
     setText("mostUsedDetail", detail);
   } else {
     setText("mostUsedService", "No usage yet");
     setText("mostUsedDetail", "Run your first service to see stats.");
   }
 
-  const month = stats.month_by_type || {};
-  const year = stats.year_by_type || {};
-
-  setText("monthBrandCount", month.brand_name || 0);
-  setText("monthLogoCount", month.logo || 0);
-  setText("yearBrandCount", year.brand_name || 0);
-  setText("yearLogoCount", year.logo || 0);
-
-  updateDonut("monthDonut", "monthDonutCenter", month.brand_name || 0, month.logo || 0);
-  updateDonut("yearDonut", "yearDonutCenter", year.brand_name || 0, year.logo || 0);
-
-  setText("monthContentCount", month.content || 0);
-  setText("monthSentimentCount", month.sentiment || 0);
-  setText("yearContentCount", year.content || 0);
-  setText("yearSentimentCount", year.sentiment || 0);
-
-  updateBars(month.content || 0, month.sentiment || 0, "monthContentBar", "monthSentimentBar");
-  updateBars(year.content || 0, year.sentiment || 0, "yearContentBar", "yearSentimentBar");
-
-  setText("tableBrandMonth", month.brand_name || 0);
-  setText("tableBrandYear", year.brand_name || 0);
-  setText("tableLogoMonth", month.logo || 0);
-  setText("tableLogoYear", year.logo || 0);
-  setText("tableContentMonth", month.content || 0);
-  setText("tableContentYear", year.content || 0);
-  setText("tableSentimentMonth", month.sentiment || 0);
-  setText("tableSentimentYear", year.sentiment || 0);
+  setText("tableBrandTotal", toNumber(byType.brand_name));
+  setText("tableLogoTotal", toNumber(byType.logo));
+  setText("tableContentTotal", toNumber(byType.content));
+  setText("tableSentimentTotal", toNumber(byType.sentiment));
 };
 
 const fetchStats = async () => {
   const authHeaders = getAuthHeaders();
-  if (!authHeaders) {
-    window.location.href = "login.html";
-    return;
-  }
 
   let lastError = null;
   for (const base of getBaseCandidates()) {
     try {
       const response = await fetch(`${base}/stats`, {
         method: "GET",
-        headers: authHeaders,
+        headers: authHeaders || undefined,
       });
 
       const data = await response.json().catch(() => ({}));
-      if (response.status === 401) {
+      if (response.status === 401 && authHeaders) {
+        // Retry once without auth to show global stats.
+        const retry = await fetch(`${base}/stats`, { method: "GET" });
+        const retryData = await retry.json().catch(() => ({}));
+        if (retry.ok) {
+          apiBase = base;
+          applyStats(retryData);
+          return;
+        }
         clearAuthStorage();
         window.location.href = "login.html";
         return;

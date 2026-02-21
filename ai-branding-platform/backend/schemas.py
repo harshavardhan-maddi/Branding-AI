@@ -78,9 +78,30 @@ class SentimentResponse(BaseModel):
 
 class DashboardStats(BaseModel):
     scope: str
-    month_total: int
-    year_total: int
-    month_by_type: Dict[str, int]
-    year_by_type: Dict[str, int]
+    total: int
+    by_type: Dict[str, int]
     most_used_type: Optional[str]
     most_used_count: int
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    message_id: int
+
+
+class ChatHistoryItem(BaseModel):
+    id: int
+    message: str
+    reply: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class ChatHistoryResponse(BaseModel):
+    items: List[ChatHistoryItem]
